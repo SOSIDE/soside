@@ -1,6 +1,7 @@
 "use server";
 
 import { site } from "@/content/site";
+import { deliverMail } from "@/lib/mail";
 
 export type ContactState = {
   status: "idle" | "success" | "error";
@@ -40,37 +41,18 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     data.message,
   ].join("\n");
 
-  // Envoi via Resend (https://resend.com) si configuré : RESEND_API_KEY, CONTACT_TO, CONTACT_FROM.
-  const key = process.env.RESEND_API_KEY;
-  if (key) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: process.env.CONTACT_FROM ?? `SOSIDE Website <no-reply@${new URL(site.url).hostname}>`,
-          to: [process.env.CONTACT_TO ?? site.email],
-          reply_to: data.email,
-          subject: `[Site SOSIDE] ${data.subject || "Nouveau message"} — ${data.name}`,
-          text,
-        }),
-      });
-      if (!res.ok) throw new Error(`Resend ${res.status}`);
-      return { status: "success" };
-    } catch (e) {
-      console.error("Échec d'envoi du formulaire de contact", e);
-      return { status: "error", message: `L'envoi a échoué. Écrivez-nous directement à ${site.email}.`, values: data };
-    }
-  }
-
-  if (process.env.NODE_ENV !== "production") {
-    console.info("[contact] Message reçu (aucun service d'envoi configuré) :\n" + text);
-    return { status: "success" };
-  }
-
+  const result = await deliverMail({
+    subject: `[Site SOSIDE] ${data.subject || "Nouveau message"} — ${data.name}`,
+    text,
+    replyTo: data.email,
+  });
+  if (result === "sent" || result === "logged") return { status: "success" };
   return {
     status: "error",
-    message: `Le formulaire n'est pas encore activé. Écrivez-nous directement à ${site.email}.`,
+    message:
+      result === "failed"
+        ? `L'envoi a échoué. Écrivez-nous directement à ${site.email}.`
+        : `Le formulaire n'est pas encore activé. Écrivez-nous directement à ${site.email}.`,
     values: data,
   };
 }

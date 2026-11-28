@@ -14,6 +14,7 @@ const links = [
   { label: "Écosystème", href: "/ecosysteme" },
   { label: "Produits", href: "/produits" },
   { label: "Intelligence artificielle", href: "/intelligence-artificielle" },
+  { label: "Startups", href: "/programme-startups" },
   { label: "Secteurs", href: "/secteurs" },
   { label: "À propos", href: "/a-propos" },
 ];

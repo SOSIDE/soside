@@ -225,7 +225,7 @@ function AcademyDetails() {
               title="12 phases, de 3 à 6 mois."
               text="Pré-incubation, incubation, post-incubation et accélération, avec également des bootcamps, des challenges d'innovation et de l'incubation corporate."
             />
-            <Button href="/contact?sujet=incubation" className="mt-10">
+            <Button href="/programme-startups" className="mt-10">
               Candidater au programme
             </Button>
           </div>

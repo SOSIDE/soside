@@ -225,8 +225,8 @@ export default function Home() {
               <Button href="/divisions/academy" variant="dark">
                 Découvrir l&apos;Academy
               </Button>
-              <Button href="/contact?sujet=academy" variant="outline">
-                Candidater
+              <Button href="/programme-startups" variant="outline">
+                Startup Program
               </Button>
             </div>
           </Reveal>

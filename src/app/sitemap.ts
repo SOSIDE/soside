@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/intelligence-artificielle",
     "/secteurs",
     "/a-propos",
+    "/programme-startups",
     "/partenariats",
     "/carrieres",
     "/contact",

@@ -7,6 +7,7 @@ const company = [
   { label: "À propos", href: "/a-propos" },
   { label: "Écosystème", href: "/ecosysteme" },
   { label: "Secteurs", href: "/secteurs" },
+  { label: "Startup Program", href: "/programme-startups" },
   { label: "Partenariats", href: "/partenariats" },
   { label: "Carrières", href: "/carrieres" },
   { label: "Centre de marque", href: "/marque" },
