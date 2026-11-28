@@ -21,7 +21,7 @@ export function Footer() {
       <div className="container-x pt-20 pb-10">
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <Logo tone="reversed" className="h-8" />
+            <Logo tone="reversed" className="h-[26px]" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ink-300">{site.description}</p>
             <ul className="mt-8 grid gap-3 text-[14.5px] text-ink-300">
               <li className="flex items-start gap-3">

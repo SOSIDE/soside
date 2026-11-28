@@ -42,7 +42,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[32px] bg-charcoal">
               <div className="bg-grid-dark absolute inset-0" aria-hidden />
-              <Mark tone="reversed" className="relative h-1/2 w-auto" />
+              <Mark tone="reversed" className="relative w-1/2" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -51,9 +51,9 @@ export default function AboutPage() {
               SOSIDE = <span className="text-orange-700">Solution Side.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink-600">
-              Chaque situation a deux côtés : le problème et la solution. Notre symbole les réunit en un seul « S ». La
-              moitié anthracite représente la compréhension du problème, la moitié orange la solution. Le nœud détaché
-              symbolise l&apos;intelligence artificielle, qui active le passage de l&apos;un à l&apos;autre.
+              Chaque situation a deux côtés : le problème et la solution. Notre symbole est un horizon : la ligne
+              anthracite, c&apos;est le terrain tel qu&apos;il est aujourd&apos;hui ; le soleil orange qui se lève, c&apos;est la
+              solution qui arrive. Un regard tourné vers l&apos;avant, et la promesse d&apos;un jour meilleur.
             </p>
             <dl className="mt-10 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-ink-200 bg-paper p-6">

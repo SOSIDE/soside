@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { MarkPaths } from "@/components/brand/Logo";
+import { Mark } from "@/components/brand/Logo";
 
 const chips = [
   { label: "Technologies", x: "4%", y: "10%" },
@@ -46,9 +46,7 @@ export function HeroVisual() {
         animate={reduce ? undefined : { opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <svg viewBox="9 5 51 54" className="h-[58%] w-auto">
-          <MarkPaths tone="reversed" />
-        </svg>
+        <Mark tone="reversed" className="w-[62%]" />
       </motion.div>
       {/* divisions */}
       {chips.map((c, i) => (

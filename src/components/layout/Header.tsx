@@ -59,10 +59,10 @@ export function Header() {
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="SOSIDE — accueil" className="shrink-0">
-          <Logo tone={onDark ? "reversed" : "primary"} className="h-[26px]" />
+          <Logo tone={onDark ? "reversed" : "primary"} className="h-[21px]" />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 xl:flex">
           <button
             type="button"
             aria-expanded={mega}
@@ -70,7 +70,7 @@ export function Header() {
             onClick={() => setMega((v) => !v)}
             onMouseEnter={() => setMega(true)}
             className={clsx(
-              "inline-flex h-10 items-center gap-1 rounded-full px-4 text-[14.5px] font-medium transition-colors",
+              "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[14.5px] font-medium transition-colors",
               onDark ? "text-cream/85 hover:text-cream" : "text-ink-700 hover:text-charcoal",
             )}
           >
@@ -83,7 +83,7 @@ export function Header() {
               href={l.href}
               onMouseEnter={() => setMega(false)}
               className={clsx(
-                "inline-flex h-10 items-center rounded-full px-4 text-[14.5px] font-medium transition-colors",
+                "inline-flex h-10 items-center whitespace-nowrap rounded-full px-3 text-[14.5px] font-medium transition-colors",
                 pathname.startsWith(l.href)
                   ? onDark
                     ? "text-cream"
@@ -101,7 +101,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="hidden h-11 items-center gap-2 rounded-full bg-orange-500 px-5 text-[14.5px] font-medium text-charcoal transition-colors hover:bg-orange-400 sm:inline-flex"
+            className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full bg-orange-500 px-5 text-[14.5px] font-medium text-charcoal transition-colors hover:bg-orange-400 sm:inline-flex"
           >
             Démarrer un projet
             <ArrowRight className="size-4" aria-hidden />
@@ -112,7 +112,7 @@ export function Header() {
             aria-label={mobile ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobile}
             className={clsx(
-              "inline-flex size-11 items-center justify-center rounded-full lg:hidden",
+              "inline-flex size-11 items-center justify-center rounded-full xl:hidden",
               onDark ? "text-cream" : "text-charcoal",
             )}
           >
@@ -130,7 +130,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full hidden border-b border-ink-100 bg-cream lg:block"
+            className="absolute inset-x-0 top-full hidden border-b border-ink-100 bg-cream xl:block"
           >
             <div className="container-x grid grid-cols-[1fr_2.2fr] gap-10 py-10">
               <div className="flex flex-col justify-between rounded-2xl bg-charcoal p-7 text-cream">
@@ -177,7 +177,7 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-cream lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-cream xl:hidden"
           >
             <nav aria-label="Navigation mobile" className="container-x flex flex-col gap-8 py-8">
               <div>

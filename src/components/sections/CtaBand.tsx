@@ -13,7 +13,7 @@ export function CtaBand({
     <section className="container-x py-24">
       <Reveal>
         <div className="relative overflow-hidden rounded-[28px] bg-orange-500 px-6 py-16 sm:px-12 md:py-20">
-          <Mark tone="mono-dark" className="absolute -right-10 -bottom-16 h-80 w-auto opacity-[0.12] md:h-[26rem]" />
+          <Mark tone="mono-dark" className="absolute -right-16 -bottom-6 w-[28rem] opacity-[0.12] md:w-[40rem]" />
           <div className="relative max-w-2xl">
             <p className="eyebrow text-charcoal before:!bg-charcoal">Démarrer</p>
             <h2 className="mt-5 text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.02] text-charcoal">{title}</h2>

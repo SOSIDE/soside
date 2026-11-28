@@ -42,7 +42,7 @@ export default function EcosystemPage() {
               <div>
                 <div className="flex items-center gap-4">
                   <span className="flex size-16 items-center justify-center rounded-2xl bg-ink-950 ring-1 ring-ink-700">
-                    <Mark tone="reversed" className="h-9 w-auto" />
+                    <Mark tone="reversed" className="w-14" />
                   </span>
                   <div>
                     <p className="font-mono text-[11px] tracking-[0.14em] text-orange-400">{holding.code}</p>

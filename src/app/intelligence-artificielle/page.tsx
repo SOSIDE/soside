@@ -41,7 +41,7 @@ export default function AIPage() {
               L&apos;intelligence artificielle, <span className="text-orange-500">appliquée.</span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-300 md:text-xl">
-              L&apos;IA n&apos;est pas une fin en soi. C&apos;est le nœud qui active la solution : nous l&apos;intégrons dans vos
+              L&apos;IA n&apos;est pas une fin en soi. C&apos;est un levier qui fait avancer la solution : nous l&apos;intégrons dans vos
               opérations pour réduire les tâches répétitives, accélérer les décisions et mieux servir vos clients.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">

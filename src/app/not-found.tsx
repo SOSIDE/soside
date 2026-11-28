@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/primitives";
 export default function NotFound() {
   return (
     <section className="container-x flex min-h-[80vh] flex-col items-start justify-center pt-[72px]">
-      <Mark className="h-16 w-auto" />
+      <Mark className="w-24" />
       <p className="eyebrow mt-10 text-orange-700">Erreur 404</p>
       <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.6rem)] font-semibold leading-[1.02]">
         Cette page n&apos;existe pas.
