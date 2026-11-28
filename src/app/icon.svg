@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SOSIDE">
+  <title>SOSIDE</title>
+  <rect width="64" height="64" rx="14" fill="#222222"/>
+  <g transform="translate(13.2 12) scale(0.8) translate(-11 -7)">
+  <g fill="none" stroke-width="10">
+    <path d="M44 12H26a10 10 0 0 0 0 20h6" stroke="#FAF3E1"/>
+    <path d="M32 32h6a10 10 0 0 1 0 20H18" stroke="#FA8112"/>
+  </g>
+  <circle cx="53" cy="12" r="5" fill="#FA8112"/></g>
+</svg>

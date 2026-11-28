@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* SOSIDE design tokens — synchronisés avec brand/tokens/tokens.css */
+@theme {
+  --color-cream: #FAF3E1;
+  --color-sand: #F5E7C6;
+  --color-paper: #FFFCF5;
+  --color-charcoal: #222222;
+
+  --color-orange-50: #FFF4E8;
+  --color-orange-100: #FFE4C7;
+  --color-orange-200: #FEC78F;
+  --color-orange-300: #FDA656;
+  --color-orange-400: #FB9130;
+  --color-orange-500: #FA8112;
+  --color-orange-600: #E06A05;
+  --color-orange-700: #A84B03;
+  --color-orange-800: #7E3906;
+  --color-orange-900: #522607;
+
+  --color-ink-100: #EEE5CF;
+  --color-ink-200: #DED4BF;
+  --color-ink-300: #C2BAA9;
+  --color-ink-400: #9A9488;
+  --color-ink-500: #75716A;
+  --color-ink-600: #57544F;
+  --color-ink-700: #3D3D3D;
+  --color-ink-800: #2E2E2E;
+  --color-ink-900: #222222;
+  --color-ink-950: #141414;
+
+  --color-forest: #2F6B4F;
+  --color-ocean: #1F5F7A;
+  --color-clay: #B5643C;
+  --color-gold: #D9A21B;
+
+  --font-display: var(--font-sora), "Inter", "Segoe UI", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection {
+    background: var(--color-orange-500);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) { .container-x { padding-inline: 24px; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 40px; } }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-orange-500);
+    flex: none;
+  }
+
+  /* Grille de fond discrète */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(34 34 34 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(34 34 34 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(250 243 225 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(250 243 225 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade-b { mask-image: linear-gradient(to bottom, black 55%, transparent); }
+  .mask-fade-x { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
