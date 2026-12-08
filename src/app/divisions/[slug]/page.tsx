@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/divisions/[slug]"
   const { slug } = await params;
   const d = divisions.find((x) => x.slug === slug);
   if (!d) return {};
-  return { title: d.name, description: d.intro };
+  return { title: d.name, description: d.intro, alternates: { canonical: `/divisions/${d.slug}` } };
 }
 
 const relatedProducts: Record<string, string[]> = {

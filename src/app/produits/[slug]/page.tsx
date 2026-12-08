@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Chip, Eyebrow, StatusBadge } from "@/components/ui/primitives";
 import { products } from "@/content/site";
+import { JsonLd, breadcrumbLd, productLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -18,7 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/produits/[slug]">
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.name, description: p.pitch };
+  return {
+    title: `${p.name} : ${p.category}`,
+    description: `${p.pitch} ${p.description}`.slice(0, 300),
+    alternates: { canonical: `/produits/${p.slug}` },
+  };
 }
 
 export default function ProductPage({ params }: PageProps<"/produits/[slug]">) {
@@ -37,6 +42,16 @@ async function ProductContent({ params }: Pick<PageProps<"/produits/[slug]">, "p
 
   return (
     <>
+      <JsonLd
+        data={[
+          productLd(p),
+          breadcrumbLd([
+            { name: "Accueil", path: "/" },
+            { name: "Produits", path: "/produits" },
+            { name: p.name, path: `/produits/${p.slug}` },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden border-b border-ink-100 pt-[72px]">
         <div className="bg-grid mask-fade-b absolute inset-0" aria-hidden />
         <div className="container-x relative grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_1.05fr] lg:items-center">

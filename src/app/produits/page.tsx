@@ -7,6 +7,7 @@ import { Button, StatusBadge } from "@/components/ui/primitives";
 import { products, type ProductStatus } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/produits" },
   title: "Produits & plateformes",
   description:
     "SOSIDE School, SOSIDE Company, SOSIDE POS, SOSIDE Eco, SOSIDE Academy et SOSIDE Pay : les produits et plateformes SOSIDE.",

@@ -8,6 +8,7 @@ import { Button, SectionHeading } from "@/components/ui/primitives";
 import { careers, values } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/carrieres" },
   title: "Carrières",
   description: "Rejoignez SOSIDE : technologie, conseil, suivi-évaluation, formation et développement commercial.",
 };

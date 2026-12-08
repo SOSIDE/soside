@@ -10,6 +10,7 @@ import { Mark } from "@/components/brand/Logo";
 import { divisions, holding, roadmap } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ecosysteme" },
   title: "Écosystème & divisions",
   description:
     "SOSIDE Holding et ses six divisions : Technologies, Consulting, Ventures, Projects, SDG et Academy. Un écosystème intégré de solutions.",

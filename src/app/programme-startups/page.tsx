@@ -6,8 +6,10 @@ import { Button, Chip, Eyebrow, SectionHeading } from "@/components/ui/primitive
 import { academy } from "@/content/site";
 import { programme, programmeSectors } from "@/content/programme";
 import { ApplicationForm } from "./ApplicationForm";
+import { JsonLd, faqLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/programme-startups" },
   title: "Startup Program",
   description:
     "Le SOSIDE Startup Program accompagne les startups technologiques de RDC et d'Afrique : incubation et accélération de 3 à 6 mois, mentorat, partenariat technique et Demo Day.",
@@ -23,6 +25,7 @@ export default function StartupProgramPage() {
   const open = programme.status === "ouvertes";
   return (
     <>
+      <JsonLd data={faqLd(programme.faq)} />
       <PageHero
         eyebrow={programme.name}
         title={

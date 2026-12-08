@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/site";
+import { Analytics } from "@/components/Analytics";
+import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
 
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["300", "400", "500", "600", "700"] });
@@ -29,16 +31,17 @@ export const metadata: Metadata = {
     "suivi-évaluation",
     "ODD",
     "incubation",
+    "gestion scolaire",
+    "logiciel de comptabilité SYSCOHADA",
+    "facture normalisée DGI",
+    "point de vente Mobile Money",
     "RDC",
     "Bukavu",
   ],
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: "SOSIDE",
-    title: "SOSIDE — Solution side with AI",
-    description: site.description,
-  },
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  // titre et description propres à chaque page : les réseaux reprennent <title> et la meta description
+  openGraph: { type: "website", locale: "fr_FR", siteName: "SOSIDE" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -61,6 +64,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <JsonLd data={[organizationLd(), websiteLd()]} />
+        <Analytics />
       </body>
     </html>
   );

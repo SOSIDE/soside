@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Parlez-nous de votre défi : projet logiciel, IA, conseil, suivi-évaluation, formation ou partenariat.",
 };

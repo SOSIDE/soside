@@ -4,6 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Eyebrow } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/marque" },
   title: "Centre de marque",
   description: "Logos officiels, couleurs et règles d'usage de la marque SOSIDE pour les partenaires et la presse.",
 };

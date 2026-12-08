@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BrainCircuit, Check } from "lucide-react";
+import { ArrowRight, BrainCircuit, Check, Plus } from "lucide-react";
 import { Traces } from "@/components/brand/Traces";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import { DivisionCard } from "@/components/sections/DivisionCard";
@@ -8,6 +8,8 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { academy, aiUseCases, capabilities, divisions, levels, products, sectors } from "@/content/site";
+import { homeFaq } from "@/content/faq";
+import { JsonLd, faqLd } from "@/lib/seo";
 
 const method = divisions.find((d) => d.slug === "consulting")!.process!;
 
@@ -270,6 +272,25 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      {/* QUESTIONS FRÉQUENTES : réponses courtes, reprises par Google et les assistants IA */}
+      <section className="border-t border-ink-100 bg-sand/50 py-24 md:py-32">
+        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.6fr]">
+          <SectionHeading eyebrow="Questions fréquentes" title="SOSIDE en quelques réponses." />
+          <div className="grid gap-3">
+            {homeFaq.map((f) => (
+              <details key={f.q} className="group rounded-2xl border border-ink-200 bg-paper p-6 open:border-charcoal">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-semibold">
+                  <h3>{f.q}</h3>
+                  <Plus className="size-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden />
+                </summary>
+                <p className="mt-4 max-w-3xl text-[15.5px] leading-relaxed text-ink-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <JsonLd data={faqLd(homeFaq)} />
 
       <CtaBand />
     </>

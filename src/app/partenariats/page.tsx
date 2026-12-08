@@ -7,6 +7,7 @@ import { Button, Chip, Eyebrow, SectionHeading } from "@/components/ui/primitive
 import { partnerRoles, partnerTargets } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/partenariats" },
   title: "Partenariats",
   description:
     "Consortiums, implémentation, suivi-évaluation, digitalisation : SOSIDE s'associe aux ONG, agences des Nations Unies, bailleurs, universités et entreprises.",

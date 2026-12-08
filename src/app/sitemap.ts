@@ -17,5 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...divisions.map((d) => `/divisions/${d.slug}`),
     ...products.map((p) => `/produits/${p.slug}`),
   ];
-  return pages.map((p) => ({ url: `${site.url}${p}`, priority: p === "" ? 1 : 0.7 }));
+  const lastModified = new Date();
+  return pages.map((p) => ({
+    url: `${site.url}${p}`,
+    lastModified,
+    changeFrequency: p === "" || p.startsWith("/produits") ? "weekly" : "monthly",
+    priority: p === "" ? 1 : p.startsWith("/produits") || p === "/programme-startups" ? 0.9 : 0.7,
+  }));
 }

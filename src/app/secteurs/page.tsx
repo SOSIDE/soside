@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/primitives";
 import { sectors } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/secteurs" },
   title: "Secteurs",
   description: "Éducation, santé, commerce, finance, administration, ONG, environnement, agriculture : les secteurs où SOSIDE intervient.",
 };

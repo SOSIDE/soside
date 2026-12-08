@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@/lib/track";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import clsx from "clsx";
@@ -32,6 +33,9 @@ export function ContactForm() {
   const profil = params.get("profil");
   const [state, action, pending] = useActionState(sendContact, initial);
   const v = state.values;
+  useEffect(() => {
+    if (state.status === "success") track("generate_lead", { form: "contact" });
+  }, [state.status]);
 
   if (state.status === "success") {
     return (

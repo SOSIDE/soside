@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useEffect, type ReactNode } from "react";
+import { track } from "@/lib/track";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import clsx from "clsx";
 import { programme, programmeFunding, programmeSectors, programmeStages } from "@/content/programme";
@@ -13,6 +14,9 @@ export function ApplicationForm() {
   const [state, action, pending] = useActionState(sendApplication, initial);
   const v = state.values ?? {};
   const e = state.errors ?? {};
+  useEffect(() => {
+    if (state.status === "success") track("generate_lead", { form: "startup_program" });
+  }, [state.status]);
 
   if (state.status === "success") {
     return (

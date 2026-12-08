@@ -7,6 +7,7 @@ import { Button, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { aiUseCases } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/intelligence-artificielle" },
   title: "Intelligence artificielle",
   description:
     "Intégration de l'IA, automatisation et assistants intelligents : SOSIDE intègre l'intelligence artificielle là où elle crée une valeur mesurable.",

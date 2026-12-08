@@ -7,6 +7,7 @@ import { Mark } from "@/components/brand/Logo";
 import { levels, values } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/a-propos" },
   title: "À propos",
   description:
     "Vision, mission et valeurs de SOSIDE, un écosystème international de solutions né en République démocratique du Congo.",
