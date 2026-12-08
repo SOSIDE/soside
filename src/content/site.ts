@@ -8,8 +8,8 @@ export const site = {
   tagline: "Solution side with AI",
   description:
     "SOSIDE est un écosystème international de solutions : technologie, intelligence artificielle, conseil, projets, impact durable, formation et incubation.",
-  // URL publique : NEXT_PUBLIC_SITE_URL (ex. https://soside.tech une fois le domaine acheté), sinon l'adresse Vercel actuelle
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://soside.vercel.app",
+  // URL publique (soside.org redirige vers www.soside.org) ; NEXT_PUBLIC_SITE_URL permet de la remplacer
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.soside.org",
   email: "felicienmukamba.cd@gmail.com",
   phone: "+243 995 209 133",
   whatsapp: "" as string, // ex. "243XXXXXXXXX" (format international sans +)
