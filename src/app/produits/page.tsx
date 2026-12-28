@@ -10,11 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/produits" },
   title: "Produits & plateformes",
   description:
-    "SOSIDE School, SOSIDE Company, SOSIDE POS, SOSIDE Eco, SOSIDE Academy et SOSIDE Pay : les produits et plateformes SOSIDE.",
+    "SOSIDE School, SOSIDE Business, SOSIDE ONG, SOSIDE Mine et SOSIDE AI : les produits et plateformes SOSIDE, en ligne et pensés pour la RDC.",
 };
 
 const legend: { s: ProductStatus; t: string }[] = [
   { s: "En ligne", t: "Application en production, accessible dès aujourd'hui." },
+  { s: "Momentanément hors ligne", t: "Contactez-nous pour une présentation." },
   { s: "En développement", t: "Développement actif, lancement à venir." },
 ];
 
@@ -28,7 +29,7 @@ export default function ProductsPage() {
             Des produits nés <span className="text-orange-700">de vrais problèmes.</span>
           </>
         }
-        text="Chaque produit SOSIDE part d'un problème observé sur le terrain : écoles, commerces, comptabilité, assainissement urbain, formation et paiements. Tous sont pensés pour la RDC : hors ligne, multi-devises et Mobile Money."
+        text="Chaque produit SOSIDE part d'un problème observé sur le terrain : écoles, commerces, ONG, sites miniers, langues congolaises. Tous sont pensés pour la RDC : hors ligne, multi-devises et Mobile Money."
       >
         <Button href="/contact?sujet=demo">Demander une démo</Button>
       </PageHero>

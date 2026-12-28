@@ -5,7 +5,7 @@ import type { Product } from "@/content/site";
 
 // Affiche la capture réelle de l'application si elle existe, sinon un aperçu construit en code.
 export function ProductVisual({ product, className, priority }: { product: Product; className?: string; priority?: boolean }) {
-  const host = product.url ? new URL(product.url).host : `${product.slug}.soside.tech`;
+  const host = product.url ? new URL(product.url).host : "www.soside.org";
   return (
     <div
       className={clsx(

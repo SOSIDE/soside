@@ -9,7 +9,7 @@ export function GET() {
     "",
     `> ${site.description} Basé à Bukavu (Sud-Kivu, RDC). Devise : « ${site.tagline} ».`,
     "",
-    "SOSIDE conçoit des applications pensées pour la RDC : fonctionnement hors ligne, dollar et franc congolais, Mobile Money, comptabilité SYSCOHADA et factures normalisées DGI.",
+    "SOSIDE conçoit des applications pensées pour la RDC : fonctionnement hors ligne, dollar et franc congolais, Mobile Money, comptabilité SYCEBNL des ONG et redevances minières.",
     "",
     "## Produits",
     "",

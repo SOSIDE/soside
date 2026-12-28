@@ -14,7 +14,7 @@ import { JsonLd, faqLd } from "@/lib/seo";
 const method = divisions.find((d) => d.slug === "consulting")!.process!;
 
 export default function Home() {
-  const featured = products.filter((p) => ["soside-school", "soside-company", "soside-eco", "soside-academy"].includes(p.slug));
+  const featured = products.filter((p) => ["soside-school", "soside-business", "soside-ong", "soside-mine", "soside-ai", "soside-pos"].includes(p.slug));
 
   return (
     <>
@@ -41,7 +41,7 @@ export default function Home() {
             <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-ink-700 pt-8">
               {[
                 ["7", "piliers stratégiques"],
-                ["5", "produits en ligne"],
+                [String(products.filter((p) => p.status === "En ligne").length), "produits en ligne"],
                 ["12+", "secteurs couverts"],
               ].map(([n, l]) => (
                 <div key={l}>
@@ -164,7 +164,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Produits & plateformes"
             title="Des solutions conçues pour le terrain."
-            text="Gestion scolaire, ERP et comptabilité, point de vente, assainissement urbain, formation en ligne : nos produits sont en ligne et utilisés sur le terrain."
+            text="Écoles, commerces, ONG, sites miniers et langues congolaises : nos applications sont en ligne et pensées pour la réalité du terrain."
           />
           <Button href="/produits" variant="outline" className="shrink-0">
             Tout le portefeuille

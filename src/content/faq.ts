@@ -3,23 +3,23 @@
 export const homeFaq = [
   {
     q: "Qu'est-ce que SOSIDE ?",
-    a: "SOSIDE est un écosystème de solutions numériques né en République démocratique du Congo, basé à Bukavu. Il réunit six divisions (Technologies, Consulting, Ventures, Projects, SDG et Academy) et des applications en ligne pour les écoles, les entreprises, les commerces, les villes et les ONG.",
+    a: "SOSIDE est un écosystème de solutions numériques né en République démocratique du Congo, basé à Bukavu. Il réunit six divisions (Technologies, Consulting, Ventures, Projects, SDG et Academy) et des applications en ligne pour les écoles, les commerces, les ONG et les sites miniers.",
   },
   {
     q: "Quels produits propose SOSIDE ?",
-    a: "Cinq produits sont en ligne : SOSIDE School (gestion scolaire), SOSIDE Company (ERP, comptabilité SYSCOHADA et factures normalisées DGI), SOSIDE POS (point de vente avec Mobile Money), SOSIDE Eco (assainissement urbain et économie circulaire) et SOSIDE Academy (formation en ligne). SOSIDE Pay, une solution de paiement, est en développement.",
+    a: "Sont en ligne : SOSIDE School (gestion scolaire), SOSIDE Business (caisse, stock et marché en ligne), SOSIDE ONG (comptabilité SYCEBNL et suivi des bailleurs), SOSIDE Mine (exploitation minière et redevances), SOSIDE AI (intelligence artificielle et langues congolaises) et SOSIDE POS (point de vente). SOSIDE Pay, une solution de paiement, est en développement.",
   },
   {
     q: "Les applications SOSIDE fonctionnent-elles sans Internet ?",
-    a: "Oui. SOSIDE School et SOSIDE POS enregistrent chaque saisie sur l'appareil et se synchronisent dès que la connexion revient. SOSIDE Company fonctionne aussi sans réseau, et l'application mobile de SOSIDE Eco fonctionne hors ligne.",
+    a: "Oui. Les applications SOSIDE School, SOSIDE Business, SOSIDE ONG, SOSIDE Mine et SOSIDE POS enregistrent les saisies du terrain sur l'appareil et se synchronisent dès que la connexion revient.",
   },
   {
     q: "SOSIDE accepte-t-il le dollar, le franc congolais et le Mobile Money ?",
-    a: "Oui. SOSIDE School gère les frais en USD et en CDF au taux du jour, SOSIDE Company travaille en USD, CDF et EUR, et SOSIDE POS encaisse en espèces, M-Pesa, Airtel Money et Orange Money.",
+    a: "Oui. SOSIDE School gère les frais en USD et en CDF au taux du jour, SOSIDE ONG tient les comptes en USD, CDF, EUR et GBP, et SOSIDE POS encaisse en espèces, M-Pesa, Airtel Money et Orange Money.",
   },
   {
-    q: "SOSIDE Company est-il conforme au SYSCOHADA et à la DGI ?",
-    a: "SOSIDE Company génère automatiquement les écritures comptables selon le SYSCOHADA révisé et produit des factures normalisées DGI. La paie calcule la CNSS et l'IPR.",
+    q: "SOSIDE ONG convient-il aux projets financés par des bailleurs ?",
+    a: "Oui. SOSIDE ONG tient la comptabilité selon le SYCEBNL, suit chaque convention et son budget ligne par ligne, fait demander, vérifier puis approuver chaque dépense, et produit aussi des états US GAAP pour les sièges et bailleurs américains.",
   },
   {
     q: "Où intervient SOSIDE ?",

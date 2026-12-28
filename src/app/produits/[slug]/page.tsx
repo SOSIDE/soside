@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
@@ -72,7 +73,14 @@ async function ProductContent({ params }: Pick<PageProps<"/produits/[slug]">, "p
                   Ouvrir l&apos;application
                 </Button>
               ) : (
-                <Button href={`/contact?sujet=${p.slug}`}>Être informé du lancement</Button>
+                <Button href={`/contact?sujet=${p.slug}`}>
+                  {p.status === "En développement" ? "Être informé du lancement" : "Demander une présentation"}
+                </Button>
+              )}
+              {p.loginUrl && (
+                <Button href={p.loginUrl} variant="outline" external>
+                  Se connecter
+                </Button>
               )}
               <Button href={`/contact?sujet=${p.slug}`} variant="outline">
                 {p.url ? "Demander une démo" : "Parler à un expert"}
@@ -83,7 +91,7 @@ async function ProductContent({ params }: Pick<PageProps<"/produits/[slug]">, "p
             <div className="rounded-[28px] bg-sand p-4 sm:p-8">
               <ProductVisual product={p} priority />
               <p className="mt-4 text-center font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-500">
-                {p.image ? "Capture de l'application en ligne" : "Aperçu illustratif"}
+                {!p.image ? "Aperçu illustratif" : p.url ? "Capture de l'application en ligne" : "Capture de l'application"}
               </p>
             </div>
           </Reveal>
@@ -132,6 +140,22 @@ async function ProductContent({ params }: Pick<PageProps<"/produits/[slug]">, "p
           </aside>
         </div>
       </section>
+
+      {p.gallery && (
+        <section className="container-x pb-24">
+          <Eyebrow>Captures</Eyebrow>
+          <h2 className="mt-5 text-3xl font-semibold md:text-4xl">L&apos;application, écran par écran</h2>
+          <p className="mt-4 text-[15.5px] text-ink-600">Captures réelles, avec des données de démonstration.</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {p.gallery.map((g) => (
+              <figure key={g.src} className="overflow-hidden rounded-[20px] border border-ink-200 bg-paper">
+                <Image src={g.src} alt={`${p.name} : ${g.caption}`} width={1440} height={900} sizes="(min-width: 768px) 600px, 100vw" className="block h-auto w-full" />
+                <figcaption className="border-t border-ink-100 px-5 py-4 text-[14px] text-ink-600">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="border-t border-ink-100 bg-sand/50 py-24">
         <div className="container-x">

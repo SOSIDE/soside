@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: PageProps<"/divisions/[slug]"
 }
 
 const relatedProducts: Record<string, string[]> = {
-  technologies: ["soside-school", "soside-company", "soside-pos", "soside-pay"],
-  consulting: ["soside-company"],
-  sdg: ["soside-eco", "soside-academy"],
-  projects: ["soside-eco"],
+  technologies: ["soside-school", "soside-business", "soside-mine", "soside-ai"],
+  consulting: ["soside-ong", "soside-business"],
+  sdg: ["soside-ong", "soside-eco"],
+  projects: ["soside-ong", "soside-mine"],
   academy: ["soside-academy"],
 };
 

@@ -59,11 +59,24 @@ export function websiteLd() {
 
 const CATEGORY: Record<string, string> = {
   "soside-school": "EducationalApplication",
+  "soside-business": "BusinessApplication",
+  "soside-ong": "FinanceApplication",
+  "soside-mine": "BusinessApplication",
+  "soside-ai": "UtilitiesApplication",
   "soside-company": "BusinessApplication",
   "soside-pos": "BusinessApplication",
   "soside-eco": "UtilitiesApplication",
   "soside-academy": "EducationalApplication",
   "soside-pay": "FinanceApplication",
+};
+
+const OS: Record<string, string> = {
+  "soside-school": "Windows, Android, iOS, macOS, Linux",
+  "soside-business": "Web, Windows, Android",
+  "soside-ong": "Web, Windows, Android",
+  "soside-mine": "Web, Windows, Android",
+  "soside-pos": "Windows, Android",
+  "soside-ai": "Web",
 };
 
 export function productLd(p: Product) {
@@ -73,7 +86,7 @@ export function productLd(p: Product) {
     name: p.name,
     description: p.description,
     applicationCategory: CATEGORY[p.slug] ?? "BusinessApplication",
-    operatingSystem: p.slug === "soside-school" ? "Windows, Android, iOS, macOS, Linux" : "Web, Android",
+    operatingSystem: OS[p.slug] ?? "Web, Android",
     featureList: p.features,
     url: p.url ?? abs(`/produits/${p.slug}`),
     mainEntityOfPage: abs(`/produits/${p.slug}`),

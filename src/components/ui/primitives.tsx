@@ -77,6 +77,7 @@ export function SectionHeading({
 const statusStyles: Record<ProductStatus, string> = {
   "En ligne": "bg-[#E3F1E8] text-[#1E5A37] ring-[#BFDCC9]",
   "En développement": "bg-orange-50 text-orange-800 ring-orange-200",
+  "Momentanément hors ligne": "bg-ink-100 text-ink-700 ring-ink-200",
 };
 
 export function StatusBadge({ status, className }: { status: ProductStatus; className?: string }) {

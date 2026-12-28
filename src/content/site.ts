@@ -282,7 +282,7 @@ export const capabilities = [
   "Coaching",
 ];
 
-export type ProductStatus = "En ligne" | "En développement";
+export type ProductStatus = "En ligne" | "En développement" | "Momentanément hors ligne";
 
 export type Product = {
   slug: string;
@@ -294,8 +294,10 @@ export type Product = {
   features: string[];
   audiences: string[];
   highlights?: string[];
-  url?: string; // application en ligne
+  url?: string; // site public de l'application en ligne
+  loginUrl?: string; // page de connexion des utilisateurs (jamais les adresses d'administration)
   image?: string; // capture de l'application réelle (public/products)
+  gallery?: { src: string; caption: string }[]; // autres captures, données de démonstration
 };
 
 export const products: Product[] = [
@@ -319,14 +321,143 @@ export const products: Product[] = [
     ],
     audiences: ["Écoles maternelles", "Écoles primaires", "Écoles secondaires", "Complexes scolaires", "Réseaux d'écoles"],
     highlights: ["Hors ligne", "USD & CDF", "Programme EPST"],
-    url: "https://sms.fisra.tech/",
-    image: "/products/school.png",
+    url: "https://school.soside.org/",
+    loginUrl: "https://school.soside.org/console/",
+    image: "/products/school.webp",
+    gallery: [
+      { src: "/products/school-eleves.webp", caption: "Élèves : liste, classes et import Excel" },
+      { src: "/products/school-sync.webp", caption: "Synchronisation : ce qui attend le retour du réseau" },
+    ],
+  },
+  {
+    slug: "soside-business",
+    name: "SOSIDE Business",
+    category: "Caisse, stock & marché en ligne",
+    status: "En ligne",
+    pitch: "La caisse et le stock de votre commerce, avec sa vitrine en ligne.",
+    description:
+      "Boutique, pharmacie, restaurant, hôtel, salle de fêtes ou billetterie : vous vendez en dollars et en francs, vous suivez le stock et les dates d'expiration, même sans Internet. Vos articles peuvent aussi rejoindre le marché en ligne SOSIDE, où les clients commandent sans compte et paient à la réception.",
+    features: [
+      "Vente, stock et tickets, même sans Internet",
+      "Pharmacie : lots et dates d'expiration suivis",
+      "Bar et restaurant : tables, commandes et cuisine",
+      "Hôtel, salles et terrains sur réservation",
+      "Billetterie : billets à QR code contrôlés à l'entrée",
+      "Maison d'achat d'or et transfert d'argent",
+      "Marché en ligne : un seul panier, paiement à la réception",
+      "Application Windows et Android",
+    ],
+    audiences: ["Boutiques", "Pharmacies", "Restaurants", "Hôtels", "Billetteries", "Comptoirs d'or"],
+    highlights: ["Hors ligne", "USD & CDF", "Marché en ligne"],
+    url: "https://business.soside.org/",
+    loginUrl: "https://business.soside.org/login",
+    image: "/products/business.webp",
+  },
+  {
+    slug: "soside-ong",
+    name: "SOSIDE ONG",
+    category: "Comptabilité des ONG & bailleurs",
+    status: "En ligne",
+    pitch: "Toute la comptabilité de votre ONG dans une seule application.",
+    description:
+      "Conventions des bailleurs, budgets, caisse, banque et biens, selon le SYCEBNL. L'équipe enregistre ses dépenses sur le terrain, même sans réseau ; le siège les retrouve dès que la connexion revient. Chaque montant garde sa pièce, son auteur et sa convention, pour une ONG prête pour l'audit toute l'année.",
+    features: [
+      "Conventions : montant, période, budget et devises",
+      "Budget suivi ligne par ligne : dépensé, engagé, disponible",
+      "Dépense demandée, vérifiée, puis approuvée",
+      "Rapprochement bancaire et comptage de caisse",
+      "États financiers SYCEBNL et US GAAP",
+      "Cotisations, dons et inventaire des biens",
+      "Un accès par rôle : direction, comptable, terrain",
+      "Application Windows et Android, export PDF",
+    ],
+    audiences: ["ONG locales", "ONG nationales", "Associations", "Bailleurs", "Projets financés"],
+    highlights: ["SYCEBNL", "US GAAP", "Suivi des bailleurs"],
+    url: "https://ong.soside.org/",
+    loginUrl: "https://ong.soside.org/login",
+    image: "/products/ong.webp",
+    gallery: [
+      { src: "/products/ong-conventions.webp", caption: "Conventions : chaque financement et son budget" },
+      { src: "/products/ong-budget.webp", caption: "Exécution budgétaire, ligne par ligne" },
+    ],
+  },
+  {
+    slug: "soside-mine",
+    name: "SOSIDE Mine",
+    category: "Exploitation minière",
+    status: "En ligne",
+    pitch: "Toute votre exploitation minière dans une seule application.",
+    description:
+      "Production, caisse, redevances et rapports officiels, pour les coopératives et les entreprises qui exploitent un ou plusieurs sites. Le terrain saisit même sans Internet, et chaque opération garde son auteur, sa date et son motif.",
+    features: [
+      "Production journalière : lots, puits et teneurs",
+      "Journées clôturées et contrôlées par une seconde personne",
+      "Ventes de minerai, espèces et Mobile Money",
+      "Redevances du ministère des Mines et du SAEMAPE",
+      "Rapports officiels en PDF, Excel ou CSV",
+      "Partenariats : échéances, versements et obligations",
+      "Projets communautaires avec budget et preuves",
+      "Application de terrain Windows et Android",
+    ],
+    audiences: ["Coopératives minières", "Entreprises minières", "Chefs de site", "Services de l'État"],
+    highlights: ["Multi-sites", "Mines & SAEMAPE", "Hors ligne"],
+    url: "https://mine.soside.org/",
+    loginUrl: "https://mine.soside.org/login",
+    image: "/products/mine.webp",
+    gallery: [
+      { src: "/products/mine-production.webp", caption: "Production : journées, lots et teneurs" },
+      { src: "/products/mine-redevances.webp", caption: "Redevances calculées sur les ventes" },
+    ],
+  },
+  {
+    slug: "soside-ai",
+    name: "SOSIDE AI",
+    category: "Intelligence artificielle & langues",
+    status: "En ligne",
+    pitch: "L'IA ne parle pas mashi. Nous lui apprenons.",
+    description:
+      "La branche intelligence artificielle de SOSIDE crée à Bukavu des solutions pour les familles, les ONG, les entreprises et l'État, en partant des langues congolaises que les grands modèles ont oubliées. Des volontaires donnent des phrases, d'autres locuteurs les relisent, et nos modèles apprennent sur les phrases validées.",
+    features: [
+      "Quinze langues reconnues, dont le mashi",
+      "Lugha : reconnaissance des langues congolaises",
+      "Civitas : une photo d'acte devient une fiche de registre",
+      "Impact : de l'idée au dossier de financement",
+      "Compta IA : la dépense écrite trouve son compte SYSCOHADA",
+      "Alerte : analyse des SMS d'argent mobile douteux",
+      "Climat : la météo traduite en gestes agricoles",
+      "Collecte ouverte aux volontaires, phrases sous licence ouverte",
+    ],
+    audiences: ["Familles", "ONG", "Entreprises", "État", "Développeurs", "Volontaires"],
+    highlights: ["Langues congolaises", "Modèles maison", "Essai en ligne"],
+    url: "https://ai.soside.org/",
+    loginUrl: "https://ai.soside.org/login",
+    image: "/products/ai.webp",
+  },
+  {
+    slug: "soside-pos",
+    name: "SOSIDE POS",
+    category: "Point de vente",
+    status: "En ligne",
+    pitch: "Encaissez partout, même sans réseau.",
+    description:
+      "La caisse de l'écosystème SOSIDE, reliée à SOSIDE Business : au comptoir, en tournée ou à crédit, chaque vente met à jour le stock et la caisse. Les vendeurs encaissent depuis leur téléphone et tout remonte au bureau dès le retour de la connexion.",
+    features: [
+      "Caisse rapide et tickets 58 mm",
+      "Espèces, M-Pesa, Airtel Money et Orange Money",
+      "Encaissement hors ligne sur téléphone",
+      "Ventes à crédit et suivi des créances",
+      "Stock mis à jour à chaque vente",
+      "Synchronisation sans doublon ni ressaisie",
+    ],
+    audiences: ["Boutiques", "Quincailleries", "Supermarchés", "Vendeurs terrain", "Distributeurs"],
+    highlights: ["Mobile Money", "Hors ligne", "Windows & Android"],
+    url: "https://business.soside.org/open-business",
   },
   {
     slug: "soside-company",
     name: "SOSIDE Company",
     category: "ERP · Comptabilité & fiscalité",
-    status: "En ligne",
+    status: "Momentanément hors ligne",
     pitch: "Vous vendez. Votre comptabilité suit.",
     description:
       "L'ERP conçu pour la RDC et la zone OHADA : chaque facture, encaissement et mouvement de stock devient une écriture SYSCOHADA, une facture normalisée DGI et une ligne de vos états financiers. En dollars, en francs congolais ou en euros, même sans réseau.",
@@ -342,34 +473,13 @@ export const products: Product[] = [
     ],
     audiences: ["Commerce", "Industrie", "Services", "ONG & projets", "Secteur public"],
     highlights: ["SYSCOHADA", "Normalisé DGI", "USD · CDF · EUR"],
-    url: "https://compta.fisra.tech/",
     image: "/products/company.png",
-  },
-  {
-    slug: "soside-pos",
-    name: "SOSIDE POS",
-    category: "Point de vente",
-    status: "En ligne",
-    pitch: "Encaissez partout, même sans réseau.",
-    description:
-      "La caisse de l'écosystème SOSIDE, reliée à SOSIDE Company : au comptoir, en tournée ou à crédit, chaque vente met à jour le stock, la caisse et la comptabilité. Les vendeurs encaissent depuis leur téléphone et tout remonte au bureau dès le retour de la connexion.",
-    features: [
-      "Caisse rapide et tickets 58 mm",
-      "Espèces, M-Pesa, Airtel Money et Orange Money",
-      "Encaissement hors ligne sur téléphone",
-      "Ventes à crédit et suivi des créances",
-      "Stock mis à jour à chaque vente",
-      "Synchronisation sans doublon ni ressaisie",
-    ],
-    audiences: ["Boutiques", "Quincailleries", "Supermarchés", "Vendeurs terrain", "Distributeurs"],
-    highlights: ["Mobile Money", "Hors ligne", "Relié à la compta"],
-    url: "https://compta.fisra.tech/",
   },
   {
     slug: "soside-eco",
     name: "SOSIDE Eco",
     category: "Assainissement & économie circulaire",
-    status: "En ligne",
+    status: "Momentanément hors ligne",
     pitch: "Des villes propres, du ménage à la ressource.",
     description:
       "La plateforme qui relie citoyens, opérateurs, stations et mairies : vidange à la demande, suivi en temps réel, traçabilité des boues jusqu'à la station et valorisation en compost, biochar et énergie.",
@@ -384,14 +494,13 @@ export const products: Product[] = [
     ],
     audiences: ["Citoyens", "Villes et mairies", "Opérateurs de vidange", "Bailleurs & ONG"],
     highlights: ["Bukavu · Goma · Kigali", "Économie circulaire", "Impact mesuré"],
-    url: "https://mazingira.fisra.tech/",
     image: "/products/eco.png",
   },
   {
     slug: "soside-academy",
     name: "SOSIDE Academy",
     category: "Formation en ligne",
-    status: "En ligne",
+    status: "Momentanément hors ligne",
     pitch: "Développez les compétences qui comptent, à votre rythme.",
     description:
       "La plateforme d'apprentissage en ligne de SOSIDE : cours et parcours complets pour les ONG et les professionnels, avec des modules structurés, des leçons illustrées, des références vérifiées et des quiz pour valider les acquis.",
@@ -405,7 +514,6 @@ export const products: Product[] = [
     ],
     audiences: ["Personnels d'ONG", "Professionnels", "Étudiants", "Organisations"],
     highlights: ["28 cours", "Parcours ONG", "Inscription gratuite"],
-    url: "https://academy.fisra.tech/",
     image: "/products/academy.png",
   },
   {
@@ -426,8 +534,9 @@ export const sectors = [
   { name: "Commerce", text: "Caisse, facturation, stocks et comptabilité." },
   { name: "Finance", text: "Comptabilité SYSCOHADA, fiscalité et paiements." },
   { name: "Administration publique", text: "Portails, identité numérique et digitalisation des services." },
-  { name: "ONG & développement", text: "Suivi-évaluation, données, gestion de programmes." },
+  { name: "ONG & développement", text: "Comptabilité SYCEBNL, suivi des bailleurs, suivi-évaluation et données." },
   { name: "Environnement", text: "Assainissement urbain, économie circulaire, conservation." },
+  { name: "Mines", text: "Production, redevances et rapports officiels des sites miniers." },
   { name: "Agriculture", text: "Agriculture durable, chaînes de valeur et données." },
   { name: "Logistique", text: "Opérations, collecte, traçabilité et flottes." },
   { name: "Institutions", text: "Gouvernance, procédures et systèmes d'information." },

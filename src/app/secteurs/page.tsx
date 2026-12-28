@@ -8,6 +8,7 @@ import {
   Handshake,
   Sprout,
   Leaf,
+  Pickaxe,
   Truck,
   Building2,
   Rocket,
@@ -22,10 +23,10 @@ import { sectors } from "@/content/site";
 export const metadata: Metadata = {
   alternates: { canonical: "/secteurs" },
   title: "Secteurs",
-  description: "Éducation, santé, commerce, finance, administration, ONG, environnement, agriculture : les secteurs où SOSIDE intervient.",
+  description: "Éducation, santé, commerce, finance, administration, ONG, environnement, mines, agriculture : les secteurs où SOSIDE intervient.",
 };
 
-const icons = [GraduationCap, HeartPulse, Store, Wallet, Landmark, Handshake, Leaf, Sprout, Truck, Building2, Rocket, Users];
+const icons = [GraduationCap, HeartPulse, Store, Wallet, Landmark, Handshake, Leaf, Pickaxe, Sprout, Truck, Building2, Rocket, Users];
 
 export default function SectorsPage() {
   return (

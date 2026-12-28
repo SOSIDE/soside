@@ -22,7 +22,7 @@ const subjects: { value: string; label: string }[] = [
   { value: "autre", label: "Autre" },
 ];
 
-const productSubjects = ["soside-school", "soside-company", "soside-pos", "soside-eco", "soside-academy", "soside-pay", "ventures"];
+const productSubjects = ["soside-school", "soside-business", "soside-ong", "soside-mine", "soside-ai", "soside-company", "soside-pos", "soside-eco", "soside-academy", "soside-pay", "ventures"];
 
 const initial: ContactState = { status: "idle" };
 
