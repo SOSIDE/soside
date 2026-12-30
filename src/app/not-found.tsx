@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import { Mark } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/primitives";
+
+// Une page introuvable ne doit pas être indexée ni se déclarer copie de l'accueil.
+export const metadata: Metadata = { title: "Page introuvable", robots: { index: false, follow: true }, alternates: { canonical: null } };
 
 export default function NotFound() {
   return (

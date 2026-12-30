@@ -40,8 +40,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  // jeton Google Search Console (méthode « balise HTML ») : variable GOOGLE_SITE_VERIFICATION sur Vercel
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  // jetons de validation : Google Search Console (GOOGLE_SITE_VERIFICATION) et Bing Webmaster Tools (BING_SITE_VERIFICATION)
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   // titre et description propres à chaque page : les réseaux reprennent <title> et la meta description
   openGraph: { type: "website", locale: "fr_FR", siteName: "SOSIDE" },
   twitter: { card: "summary_large_image" },

@@ -3,11 +3,14 @@
 import { site } from "@/content/site";
 import { programmeSectors } from "@/content/programme";
 import { deliverMail } from "@/lib/mail";
+import type { FallbackMail } from "@/lib/formsubmit";
 
 type FieldName = "name" | "email" | "startup" | "country" | "track" | "stage" | "sectors" | "problem" | "solution" | "challenge";
 
 export type ApplicationState = {
-  status: "idle" | "success" | "error";
+  status: "idle" | "success" | "error" | "fallback";
+  // Sans service d'envoi côté serveur : message validé que le navigateur envoie lui-même.
+  mail?: FallbackMail;
   message?: string;
   errors?: Partial<Record<FieldName, string>>;
   // Saisie renvoyée pour réafficher le formulaire après une erreur
@@ -97,18 +100,17 @@ export async function sendApplication(_prev: ApplicationState, formData: FormDat
     line("Connu SOSIDE par", v.source),
   ].join("\n");
 
-  const result = await deliverMail({
+  const mail = {
     subject: `[Startup Program] Candidature — ${v.startup} (${v.track})`,
     text,
     replyTo: v.email,
-  });
+  };
+  const result = await deliverMail(mail);
   if (result === "sent" || result === "logged") return { status: "success" };
+  if (result === "disabled") return { status: "fallback", mail: { ...mail, name: v.name }, values: v, sectors };
   return {
     status: "error",
-    message:
-      result === "failed"
-        ? `L'envoi a échoué. Écrivez-nous directement à ${site.email}.`
-        : `Le formulaire n'est pas encore activé. Écrivez-nous directement à ${site.email}.`,
+    message: `L'envoi a échoué. Écrivez-nous directement à ${site.email}.`,
     values: v,
     sectors,
   };

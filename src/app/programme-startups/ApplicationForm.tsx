@@ -5,20 +5,26 @@ import { track } from "@/lib/track";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import clsx from "clsx";
 import { programme, programmeFunding, programmeSectors, programmeStages } from "@/content/programme";
+import { useMailFallback } from "@/lib/formsubmit";
+import { site } from "@/content/site";
 import { sendApplication, type ApplicationState } from "./actions";
 
 const initial: ApplicationState = { status: "idle" };
 const inputCls = "h-12 w-full rounded-xl border bg-cream px-4 text-[15px] outline-none transition-colors focus:border-charcoal";
 
 export function ApplicationForm() {
-  const [state, action, pending] = useActionState(sendApplication, initial);
+  const [state, action, submitting] = useActionState(sendApplication, initial);
+  const fallback = useMailFallback(state.status === "fallback" ? state.mail : undefined);
+  const done = state.status === "success" || fallback === "sent";
+  const pending = submitting || fallback === "sending";
+  const message = fallback === "failed" ? `L'envoi a échoué. Écrivez-nous directement à ${site.email}.` : state.message;
   const v = state.values ?? {};
   const e = state.errors ?? {};
   useEffect(() => {
-    if (state.status === "success") track("generate_lead", { form: "startup_program" });
-  }, [state.status]);
+    if (done) track("generate_lead", { form: "startup_program" });
+  }, [done]);
 
-  if (state.status === "success") {
+  if (done) {
     return (
       <div className="flex min-h-[420px] flex-col items-start justify-center rounded-[24px] border border-ink-200 bg-paper p-8 md:p-10" role="status">
         <CircleCheck className="size-12 text-orange-500" strokeWidth={1.5} />
@@ -122,12 +128,12 @@ export function ApplicationForm() {
         </label>
       </div>
 
-      {state.message && (
+      {message && (
         <p className="rounded-xl bg-orange-50 px-4 py-3 text-[14px] text-orange-800" role="alert">
-          {state.message}
+          {message}
         </p>
       )}
-      {state.status === "error" && !state.message && (
+      {state.status === "error" && !message && (
         <p className="rounded-xl bg-orange-50 px-4 py-3 text-[14px] text-orange-800" role="alert">
           Certains champs sont à compléter.
         </p>

@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button, Chip, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { divisionIcons } from "@/components/ui/icons";
 import { academy, divisions, products } from "@/content/site";
+import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return divisions.map((d) => ({ slug: d.slug }));
@@ -48,6 +49,13 @@ async function DivisionContent({ params }: Pick<PageProps<"/divisions/[slug]">, 
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Accueil", path: "/" },
+          { name: "Écosystème", path: "/ecosysteme" },
+          { name: d.name, path: `/divisions/${d.slug}` },
+        ])}
+      />
       <PageHero
         eyebrow={`${d.code} · ${d.name}`}
         title={d.headline}
