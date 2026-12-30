@@ -15,6 +15,8 @@ export const site = {
   whatsapp: "" as string, // ex. "243XXXXXXXXX" (format international sans +)
   location: "Bukavu, République démocratique du Congo",
   reach: "Interventions en RDC et à l'international",
+  // fondateur : lien visible en pied de page et dans les données structurées
+  founder: { name: "Félicien Mukamba", url: "https://felicienmukamba.vercel.app" },
   social: {
     linkedin: "",
     facebook: "",

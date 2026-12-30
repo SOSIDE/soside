@@ -40,6 +40,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  // jeton Google Search Console (méthode « balise HTML ») : variable GOOGLE_SITE_VERIFICATION sur Vercel
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   // titre et description propres à chaque page : les réseaux reprennent <title> et la meta description
   openGraph: { type: "website", locale: "fr_FR", siteName: "SOSIDE" },
   twitter: { card: "summary_large_image" },

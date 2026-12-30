@@ -40,6 +40,7 @@ export function organizationLd() {
       "Suivi-évaluation et ODD",
       "Incubation de startups",
     ],
+    founder: { "@type": "Person", name: site.founder.name, url: site.founder.url },
     department: divisions.map((d) => ({ "@type": "Organization", name: d.name, url: abs(`/divisions/${d.slug}`) })),
     ...(sameAs.length ? { sameAs } : {}),
   };
