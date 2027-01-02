@@ -13,8 +13,8 @@ const screens = [
 ];
 
 const badges = [
-  { label: "Hors ligne", className: "left-[-4%] top-[62%]" },
-  { label: "USD · CDF", className: "right-[-2%] top-[6%]" },
+  { label: "Hors ligne", className: "left-1 top-[62%] sm:left-[-4%]" },
+  { label: "USD · CDF", className: "right-1 top-[6%] sm:right-[-2%]" },
   { label: "Mobile Money", className: "right-[4%] bottom-[2%]" },
 ];
 

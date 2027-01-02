@@ -63,7 +63,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-ink-800 pt-8 text-[13px] text-ink-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 {site.legalName}. Tous droits réservés. Fondé par{" "}
+            © 2027 {site.legalName}. Tous droits réservés. Fondé par{" "}
             <a href={site.founder.url} className="hover:text-cream">
               {site.founder.name}
             </a>
