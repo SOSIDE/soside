@@ -50,7 +50,7 @@ export default function PricingPage() {
             <div
               className={clsx(
                 "mt-8 grid gap-5",
-                product.plans.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
+                product.plans.length === 1 ? "md:max-w-md" : product.plans.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
               )}
             >
               {product.plans.map((plan) => (
