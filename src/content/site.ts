@@ -10,9 +10,11 @@ export const site = {
     "SOSIDE est un écosystème international de solutions : technologie, intelligence artificielle, conseil, projets, impact durable, formation et incubation.",
   // URL publique (soside.org redirige vers www.soside.org) ; NEXT_PUBLIC_SITE_URL permet de la remplacer
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.soside.org",
-  email: "felicienmukamba.cd@gmail.com",
+  email: "contacts@soside.org",
+  // boîte qui reçoit les formulaires du site (FormSubmit et secours Resend)
+  inbox: "felicienmukamba.cd@gmail.com",
   phone: "+243 995 209 133",
-  whatsapp: "" as string, // ex. "243XXXXXXXXX" (format international sans +)
+  whatsapp: "243995209133" as string, // format international sans +
   location: "Bukavu, République démocratique du Congo",
   reach: "Interventions en RDC et à l'international",
   // fondateur : lien visible en pied de page et dans les données structurées

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/content/site";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <WhatsAppButton />
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <Analytics />
       </body>

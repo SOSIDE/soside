@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { divisions, products, site } from "@/content/site";
 
@@ -43,6 +43,14 @@ export function Footer() {
                   <Phone className="size-4 shrink-0 text-orange-500" />
                   <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-cream">
                     {site.phone}
+                  </a>
+                </li>
+              )}
+              {site.whatsapp && (
+                <li className="flex items-center gap-3">
+                  <MessageCircle className="size-4 shrink-0 text-orange-500" />
+                  <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-cream">
+                    WhatsApp Business
                   </a>
                 </li>
               )}

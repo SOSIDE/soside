@@ -13,7 +13,7 @@ export async function deliverMail({ subject, text, replyTo }: { subject: string;
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           from: process.env.CONTACT_FROM ?? `SOSIDE Website <no-reply@${new URL(site.url).hostname}>`,
-          to: [process.env.CONTACT_TO ?? site.email],
+          to: [process.env.CONTACT_TO ?? site.inbox],
           reply_to: replyTo,
           subject,
           text,

@@ -11,7 +11,7 @@ export type FallbackMail = { subject: string; text: string; replyTo: string; nam
 // à confirmer une seule fois dans la boîte de réception.
 export async function sendViaFormSubmit(mail: FallbackMail): Promise<boolean> {
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.inbox)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
