@@ -26,6 +26,10 @@ export const homeFaq = [
     a: "SOSIDE est basé à Bukavu, au Sud-Kivu, et intervient dans toute la République démocratique du Congo et à l'international.",
   },
   {
+    q: "Combien coûtent les applications SOSIDE ?",
+    a: "SOSIDE School est gratuit jusqu'à 100 élèves, puis coûte 1,50 $ par élève et par an (minimum 150 $). SOSIDE Business coûte 10 $ par mois. SOSIDE ONG et SOSIDE Mine coûtent 100 $ par an. Chaque application s'essaie gratuitement pendant 30 jours.",
+  },
+  {
     q: "Comment demander une démonstration ?",
     a: "Remplissez le formulaire de la page Contact ou appelez le +243 995 209 133. La démonstration est gratuite et peut se faire sur place ou en ligne.",
   },

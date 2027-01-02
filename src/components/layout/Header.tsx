@@ -101,10 +101,10 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/contact"
+            href="/contact?sujet=demo"
             className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full bg-orange-500 px-5 text-[14.5px] font-medium text-charcoal transition-colors hover:bg-orange-400 sm:inline-flex"
           >
-            Démarrer un projet
+            Démo gratuite
             <ArrowRight className="size-4" aria-hidden />
           </Link>
           <button
@@ -217,10 +217,10 @@ export function Header() {
                 </li>
               </ul>
               <Link
-                href="/contact"
+                href="/contact?sujet=demo"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-orange-500 font-medium text-charcoal"
               >
-                Démarrer un projet <ArrowRight className="size-4" />
+                Démo gratuite <ArrowRight className="size-4" />
               </Link>
             </nav>
           </motion.div>

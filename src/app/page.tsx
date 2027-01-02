@@ -1,17 +1,60 @@
 import Link from "next/link";
 import { ArrowRight, BrainCircuit, Check, Plus } from "lucide-react";
+import { HeroScreens } from "@/components/sections/HeroScreens";
+import { DemoVideo } from "@/components/sections/DemoVideo";
 import { Traces } from "@/components/brand/Traces";
-import { HeroVisual } from "@/components/sections/HeroVisual";
 import { DivisionCard } from "@/components/sections/DivisionCard";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Eyebrow, SectionHeading } from "@/components/ui/primitives";
-import { academy, aiUseCases, capabilities, divisions, levels, products, sectors } from "@/content/site";
+import { academy, aiUseCases, capabilities, divisions, products } from "@/content/site";
 import { homeFaq } from "@/content/faq";
 import { JsonLd, faqLd } from "@/lib/seo";
 
 const method = divisions.find((d) => d.slug === "consulting")!.process!;
+
+// Qui nous servons : le problème d'aujourd'hui, ce que SOSIDE change, le prix d'entrée.
+const audiences = [
+  {
+    who: "Écoles",
+    product: "SOSIDE School",
+    slug: "soside-school",
+    today: "Inscriptions, frais et bulletins tenus sur cahiers ou fichiers Excel.",
+    with: "Toute l'école dans une application : frais en USD et en CDF, bulletins officiels, paie.",
+    price: "Gratuit jusqu'à 100 élèves",
+  },
+  {
+    who: "Commerces",
+    product: "SOSIDE Business",
+    slug: "soside-business",
+    today: "Ventes notées à la main, stock compté au jugé, caisse difficile à vérifier.",
+    with: "Caisse, stock et tickets, même sans Internet, pour boutiques, pharmacies, restaurants et hôtels.",
+    price: "10 $ par mois",
+  },
+  {
+    who: "ONG",
+    product: "SOSIDE ONG",
+    slug: "soside-ong",
+    today: "Dépenses des bailleurs suivies dans plusieurs tableurs avant chaque rapport.",
+    with: "Comptabilité SYCEBNL, budget suivi ligne par ligne, dépenses approuvées, prêtes pour l'audit.",
+    price: "100 $ par an",
+  },
+  {
+    who: "Sites miniers",
+    product: "SOSIDE Mine",
+    slug: "soside-mine",
+    today: "Production, ventes et redevances notées sur papier, rapports refaits à la main.",
+    with: "Production, ventes, redevances Mines et SAEMAPE, rapports officiels en PDF ou Excel.",
+    price: "100 $ par an",
+  },
+];
+
+const steps = [
+  { t: "Démonstration gratuite", d: "Sur place à Bukavu ou en ligne, avec vos propres cas." },
+  { t: "Installation et formation", d: "Nous installons l'application et formons votre équipe." },
+  { t: "Vous travaillez, même sans réseau", d: "Les saisies se font sur l'appareil et se synchronisent au retour de la connexion." },
+];
 
 export default function Home() {
   const featured = products.filter((p) => ["soside-school", "soside-business", "soside-ong", "soside-mine", "soside-ai", "soside-pos"].includes(p.slug));
@@ -24,35 +67,35 @@ export default function Home() {
         <Traces tone="dark" className="opacity-80" />
         <div className="container-x relative grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-[1.15fr_1fr]">
           <Reveal>
-            <Eyebrow light>Solution side with AI</Eyebrow>
-            <h1 className="mt-7 text-[clamp(2.9rem,7.2vw,6.2rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-              Le côté <span className="text-orange-500">solution</span> de chaque défi.
+            <Eyebrow light>Le côté solution de chaque défi</Eyebrow>
+            <h1 className="mt-7 text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+              Gérez votre école, commerce, ONG ou mine, <span className="text-orange-500">même sans Internet.</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-300 md:text-xl">
-              SOSIDE réunit technologie, intelligence artificielle, conseil, projets, impact et formation dans un même
-              écosystème, pour transformer les problèmes réels des organisations en résultats mesurables.
+              SOSIDE conçoit à Bukavu des logiciels simples pour la réalité congolaise : deux monnaies, Mobile Money et
+              réseau instable. Démonstration gratuite, sur place ou en ligne.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button href="/contact">Démarrer un projet</Button>
-              <Button href="/ecosysteme" variant="outline-light">
-                Découvrir l&apos;écosystème
+              <Button href="/contact?sujet=demo">Demander une démo gratuite</Button>
+              <Button href="/tarifs" variant="outline-light">
+                Voir les tarifs
               </Button>
             </div>
             <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-ink-700 pt-8">
               {[
-                ["7", "piliers stratégiques"],
                 [String(products.filter((p) => p.status === "En ligne").length), "produits en ligne"],
-                ["12+", "secteurs couverts"],
+                ["USD · CDF", "et Mobile Money"],
+                ["10 $", "par mois, dès"],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
-                  <dd className="font-display text-3xl font-semibold text-cream md:text-4xl">{n}</dd>
+                  <dd className="font-display text-2xl font-semibold text-cream md:text-3xl">{n}</dd>
                   <dd className="mt-1 text-[13px] leading-snug text-ink-400">{l}</dd>
                 </div>
               ))}
             </dl>
           </Reveal>
-          <HeroVisual />
+          <HeroScreens />
         </div>
 
         {/* bandeau de compétences */}
@@ -70,31 +113,88 @@ export default function Home() {
         </div>
       </section>
 
-      {/* POSITIONNEMENT */}
+      {/* POUR QUI : le problème d'aujourd'hui, ce qui change, le prix d'entrée */}
       <section className="container-x py-24 md:py-32">
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.1fr]">
-          <Reveal>
-            <Eyebrow>Notre positionnement</Eyebrow>
-            <p className="mt-6 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
-              We don&apos;t just sell software. <span className="text-orange-700">We solve problems.</span>
-            </p>
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink-600">
-              Une organisation n&apos;a pas besoin d&apos;un logiciel de plus. Elle a besoin de comprendre ce qu&apos;elle
-              perd aujourd&apos;hui, ce qu&apos;elle peut gagner et comment y parvenir. C&apos;est là que nous
-              intervenons, à quatre niveaux.
-            </p>
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {levels.map((l, i) => (
-              <Reveal key={l.title} delay={i * 0.08}>
-                <div className="h-full rounded-[20px] border border-ink-200 bg-paper p-7">
-                  <span className="font-mono text-xs text-orange-700">0{i + 1}</span>
-                  <h3 className="mt-10 text-xl font-semibold">{l.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{l.text}</p>
+        <SectionHeading
+          eyebrow="Pour qui"
+          title={
+            <>
+              Moins de cahiers. <span className="text-orange-700">Plus de temps.</span>
+            </>
+          }
+          text="Chaque application SOSIDE remplace le papier et les tableurs par un outil fait pour votre métier."
+        />
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
+          {audiences.map((a, i) => (
+            <Reveal key={a.slug} delay={(i % 2) * 0.08}>
+              <Link
+                href={`/produits/${a.slug}`}
+                className="group flex h-full flex-col rounded-[24px] border border-ink-200 bg-paper p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-charcoal md:p-8"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-2xl font-semibold">{a.who}</h3>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-orange-700">{a.product}</span>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+                <p className="mt-6 text-[15px] leading-relaxed text-ink-500">
+                  <span className="font-medium text-ink-700">Aujourd&apos;hui : </span>
+                  {a.today}
+                </p>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-ink-800">
+                  <span className="font-medium text-charcoal">Avec SOSIDE : </span>
+                  {a.with}
+                </p>
+                <div className="mt-auto flex items-center justify-between gap-4 pt-7">
+                  <span className="rounded-full bg-sand px-3.5 py-1.5 text-[13px] font-medium text-charcoal">{a.price}</span>
+                  <ArrowRight className="size-5 text-charcoal transition-transform group-hover:translate-x-1" aria-hidden />
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* EN ACTION : vidéo légère des vraies applications */}
+      <section className="border-y border-ink-100 bg-sand/50 py-24 md:py-32">
+        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:items-center">
+          <Reveal>
+            <SectionHeading
+              eyebrow="En action"
+              title="Voyez les applications, pas des promesses."
+              text="École, commerce, ONG et mine : voici les écrans que votre équipe utilisera chaque jour."
+            />
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button href="/contact?sujet=demo" variant="dark">
+                Demander une démo gratuite
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <DemoVideo />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* COMMENT ÇA MARCHE : trois étapes simples */}
+      <section className="container-x py-24 md:py-32">
+        <SectionHeading eyebrow="Comment ça marche" title="Trois étapes pour démarrer." align="center" />
+        <ol className="mt-16 grid gap-5 md:grid-cols-3">
+          {steps.map((st, i) => (
+            <Reveal key={st.t} delay={i * 0.1}>
+              <li className="relative h-full rounded-[24px] border border-ink-200 bg-paper p-8">
+                <span className="flex size-11 items-center justify-center rounded-full bg-orange-500 font-mono text-xs text-charcoal">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-8 text-xl font-semibold">{st.t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{st.d}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <Button href="/contact?sujet=demo">Demander une démo gratuite</Button>
+          <Button href="/tarifs" variant="outline">
+            Voir les tarifs
+          </Button>
         </div>
       </section>
 
@@ -252,25 +352,6 @@ export default function Home() {
             </ol>
           </Reveal>
         </div>
-      </section>
-
-      {/* SECTEURS */}
-      <section className="container-x py-24 md:py-32">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Secteurs" title="Là où nous intervenons." />
-          <Link href="/secteurs" className="inline-flex items-center gap-2 text-[15px] font-medium text-charcoal hover:text-orange-700">
-            Tous les secteurs <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <ul className="mt-14 grid border-l border-t border-ink-200 sm:grid-cols-2 lg:grid-cols-4">
-          {sectors.slice(0, 8).map((s, i) => (
-            <li key={s.name} className="group border-b border-r border-ink-200 p-7 transition-colors hover:bg-paper">
-              <span className="font-mono text-[11px] text-ink-500">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-6 text-lg font-semibold group-hover:text-orange-700">{s.name}</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink-600">{s.text}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* QUESTIONS FRÉQUENTES : réponses courtes, reprises par Google et les assistants IA */}
