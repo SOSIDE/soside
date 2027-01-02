@@ -13,6 +13,7 @@ import { divisionIcons } from "@/components/ui/icons";
 const links = [
   { label: "Écosystème", href: "/ecosysteme" },
   { label: "Produits", href: "/produits" },
+  { label: "Tarifs", href: "/tarifs" },
   { label: "Intelligence artificielle", href: "/intelligence-artificielle" },
   { label: "Startups", href: "/programme-startups" },
   { label: "Secteurs", href: "/secteurs" },

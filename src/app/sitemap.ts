@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/ecosysteme",
     "/produits",
+    "/tarifs",
     "/intelligence-artificielle",
     "/secteurs",
     "/a-propos",
