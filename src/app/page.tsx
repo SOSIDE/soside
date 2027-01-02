@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BrainCircuit, Check, Plus } from "lucide-react";
 import { HeroScreens } from "@/components/sections/HeroScreens";
 import { DemoVideo } from "@/components/sections/DemoVideo";
@@ -46,6 +47,46 @@ const audiences = [
     slug: "soside-mine",
     today: "Production, ventes et redevances notées sur papier, rapports refaits à la main.",
     with: "Production, ventes, redevances Mines et SAEMAPE, rapports officiels en PDF ou Excel.",
+    price: "100 $ par an",
+  },
+];
+
+// Cas d'usage : exemples illustratifs de la région, présentés comme tels (pas des témoignages).
+const useCases = [
+  {
+    place: "Une école secondaire de Bukavu",
+    product: "SOSIDE School",
+    slug: "soside-school",
+    image: "/products/school.webp",
+    before: "Frais notés dans des cahiers, bulletins recopiés à la main chaque trimestre, travail bloqué quand le réseau coupe.",
+    after: "La caisse encaisse les frais en USD ou en CDF au taux du jour, les notes donnent les bulletins officiels en PDF, et tout continue hors ligne.",
+    price: "Gratuit jusqu'à 100 élèves, puis 1,50 $ par élève et par an",
+  },
+  {
+    place: "Une pharmacie de Goma",
+    product: "SOSIDE Business",
+    slug: "soside-business",
+    image: "/products/business.webp",
+    before: "Ventes inscrites dans un cahier, stock compté à la main, dates d'expiration vérifiées boîte par boîte.",
+    after: "Chaque vente sort un ticket, le stock baisse tout seul, et les lots et dates d'expiration sont suivis, même sans Internet.",
+    price: "10 $ par mois",
+  },
+  {
+    place: "Une ONG locale d'Uvira avec deux bailleurs",
+    product: "SOSIDE ONG",
+    slug: "soside-ong",
+    image: "/products/ong-budget.webp",
+    before: "Dépenses réparties dans plusieurs fichiers Excel, pièces justificatives à retrouver avant chaque rapport.",
+    after: "Chaque dépense est demandée, vérifiée puis approuvée, rattachée à sa convention et à sa ligne budgétaire, et les états SYCEBNL sont prêts.",
+    price: "100 $ par an",
+  },
+  {
+    place: "Une coopérative minière du Sud-Kivu",
+    product: "SOSIDE Mine",
+    slug: "soside-mine",
+    image: "/products/mine-production.webp",
+    before: "Production et ventes notées dans des carnets, redevances calculées à la main, rapports refaits pour chaque service.",
+    after: "Lots, puits et teneurs saisis sur le site sans réseau, journées contrôlées par une seconde personne, redevances Mines et SAEMAPE et rapports en PDF ou Excel.",
     price: "100 $ par an",
   },
 ];
@@ -171,6 +212,54 @@ export default function Home() {
           <Reveal delay={0.1}>
             <DemoVideo />
           </Reveal>
+        </div>
+      </section>
+
+      {/* CAS D'USAGE : exemples illustratifs, annoncés comme tels */}
+      <section className="container-x py-24 md:py-32">
+        <SectionHeading
+          eyebrow="Cas d'usage"
+          title="À quoi ressemble une journée avec SOSIDE."
+          text="Ces quatre situations sont des exemples types de la région, pour montrer ce que chaque application change. Ce ne sont pas des témoignages de clients."
+        />
+        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+          {useCases.map((c, i) => (
+            <Reveal key={c.slug} delay={(i % 2) * 0.08}>
+              <article className="flex h-full flex-col overflow-hidden rounded-[24px] border border-ink-200 bg-paper">
+                <div className="relative border-b border-ink-100 bg-sand/60 p-4">
+                  <Image
+                    src={c.image}
+                    alt={`Écran de ${c.product}`}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 1024px) 560px, 92vw"
+                    className="block h-auto w-full rounded-xl border border-ink-200"
+                  />
+                  <span className="absolute left-7 top-7 rounded-full bg-charcoal px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-cream">
+                    Exemple
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-orange-700">{c.product}</p>
+                  <h3 className="mt-3 text-2xl font-semibold">{c.place}</h3>
+                  <p className="mt-5 text-[15px] leading-relaxed text-ink-500">
+                    <span className="font-medium text-ink-700">Avant : </span>
+                    {c.before}
+                  </p>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-ink-800">
+                    <span className="font-medium text-charcoal">Avec {c.product} : </span>
+                    {c.after}
+                  </p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-7">
+                    <span className="rounded-full bg-sand px-3.5 py-1.5 text-[13px] font-medium text-charcoal">{c.price}</span>
+                    <Link href={`/produits/${c.slug}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal hover:text-orange-700">
+                      Voir {c.product} <ArrowRight className="size-4" aria-hidden />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
 
