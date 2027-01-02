@@ -1,4 +1,5 @@
-// Grille tarifaire SOSIDE, validée par le fondateur le 2 janvier 2027.
+// Grille tarifaire SOSIDE, validée par le fondateur le 2 janvier 2027
+// (SOSIDE Business à 10 $ par mois, SOSIDE School payé par an).
 // Prix en dollars américains, payables en francs congolais au taux du jour et par Mobile Money.
 
 export type Plan = {
@@ -27,7 +28,7 @@ export const pricing: ProductPricing[] = [
         name: "PRO",
         price: "1,50 $",
         unit: "par élève et par an",
-        note: "Minimum 150 $ par an, payable par trimestre.",
+        note: "Minimum 150 $ par an, payé une fois par an.",
         highlight: true,
       },
       { name: "ENTERPRISE", price: "Sur devis", unit: "dès 1 500 $ par an", note: "Groupes scolaires de plusieurs sites." },
@@ -38,12 +39,11 @@ export const pricing: ProductPricing[] = [
     name: "SOSIDE Business et SOSIDE POS",
     audience: "Boutiques, pharmacies, restaurants, hôtels",
     plans: [
-      { name: "Boutique", price: "15 $", unit: "par mois", note: "Un point de vente." },
       {
-        name: "Pro",
-        price: "35 $",
+        name: "Standard",
+        price: "10 $",
         unit: "par mois",
-        note: "Jusqu'à 3 caisses, modules hôtel, restaurant ou pharmacie.",
+        note: "Caisse, stock et tickets, même sans Internet.",
         highlight: true,
       },
       { name: "Multi-sites", price: "Sur devis", note: "Chaînes de magasins et grossistes." },
